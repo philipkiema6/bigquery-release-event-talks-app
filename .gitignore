@@ -1,0 +1,29 @@
+# --- Portable Environments ---
+python_embed/
+git_portable/
+
+# --- Python caches & compiled files ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# --- Virtual Environments ---
+.venv/
+venv/
+ENV/
+env/
+
+# --- Environment Variables & Secrets ---
+.env
+.env.*
+
+# --- IDE / Editor Configurations ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

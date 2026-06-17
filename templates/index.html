@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Pulse - Track Live Google Cloud Updates</title>
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="View and filter the latest Google Cloud BigQuery release notes and features in a beautifully designed, modern dashboard.">
+    <!-- Google Fonts - Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation & Filters -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-container">
+                    <i class="fa-solid fa-square-poll-vertical logo-icon"></i>
+                </div>
+                <div>
+                    <h1 class="brand-title">BQ Release Pulse</h1>
+                    <span class="brand-subtitle">Google Cloud Feed Monitor</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card" data-filter="all">
+                    <span class="stat-num" id="stat-total">-</span>
+                    <span class="stat-label">Total Notes</span>
+                </div>
+                <div class="stat-card" data-filter="feature">
+                    <span class="stat-num color-feature" id="stat-feature">-</span>
+                    <span class="stat-label">Features</span>
+                </div>
+                <div class="stat-card" data-filter="announcement">
+                    <span class="stat-num color-announcement" id="stat-announcement">-</span>
+                    <span class="stat-label">Announcements</span>
+                </div>
+                <div class="stat-card" data-filter="issue">
+                    <span class="stat-num color-issue" id="stat-issue">-</span>
+                    <span class="stat-label">Issues</span>
+                </div>
+            </div>
+
+            <nav class="nav-filters">
+                <span class="nav-title">Categories</span>
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fa-solid fa-list"></i> All Categories
+                </button>
+                <button class="filter-btn" data-filter="feature">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Features
+                </button>
+                <button class="filter-btn" data-filter="announcement">
+                    <i class="fa-solid fa-bullhorn"></i> Announcements
+                </button>
+                <button class="filter-btn" data-filter="issue">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Issues & Fixes
+                </button>
+                <button class="filter-btn" data-filter="deprecated">
+                    <i class="fa-solid fa-ban"></i> Deprecated
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Data sourced directly from Google Cloud Feed.</p>
+                <a href="https://docs.cloud.google.com/feeds/bigquery-release-notes.xml" target="_blank" class="feed-source-link">
+                    <i class="fa-solid fa-rss"></i> View Raw Feed
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Panel -->
+        <main class="main-panel">
+            <header class="header">
+                <div class="header-left">
+                    <h2 class="page-title" id="feed-title">BigQuery - Release notes</h2>
+                    <p class="feed-updated" id="feed-last-updated">Last synchronized: Checking...</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-input" placeholder="Search updates..." aria-label="Search updates">
+                    </div>
+                    <button class="btn btn-primary" id="refresh-btn" aria-label="Refresh notes">
+                        <i class="fa-solid fa-arrows-rotate" id="refresh-icon"></i>
+                        <span>Sync Feed</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-container">
+                <!-- Skeleton Loader -->
+                <div id="skeleton-loader" class="loader-container">
+                    <div class="skeleton-date-group">
+                        <div class="skeleton-date"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                    <div class="skeleton-date-group">
+                        <div class="skeleton-date"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+
+                <!-- Error Container -->
+                <div id="error-container" class="error-container hidden">
+                    <i class="fa-solid fa-circle-exclamation error-icon"></i>
+                    <h3 class="error-title">Unable to fetch release notes</h3>
+                    <p class="error-message" id="error-text">Please check your internet connection or try again later.</p>
+                    <button class="btn btn-secondary" id="error-retry-btn">
+                        <i class="fa-solid fa-arrows-rotate"></i> Retry Sync
+                    </button>
+                </div>
+
+                <!-- No Results -->
+                <div id="no-results" class="no-results hidden">
+                    <i class="fa-regular fa-folder-open no-results-icon"></i>
+                    <h3>No release notes match your criteria</h3>
+                    <p>Try modifying your search queries or resetting your category filters.</p>
+                    <button class="btn btn-secondary" id="clear-filters-btn">Reset Filters</button>
+                </div>
+
+                <!-- Release Notes Timeline -->
+                <div id="release-notes-container" class="release-timeline hidden">
+                    <!-- Dynamic updates will be injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Main JS Application -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
